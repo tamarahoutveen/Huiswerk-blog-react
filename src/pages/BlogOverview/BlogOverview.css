@@ -5,36 +5,12 @@
     justify-content: center;
     align-items: flex-start;
     gap: 20px;
-    padding:30px 0;
+    padding: 30px 0;
 }
 
-.post{
-    background: var(--color-white);
-    padding:20px;
-    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
-    flex-basis:auto;
-    width: 100%;
-}
-.post h3{
-    margin-block:0;
-    margin-bottom:10px;
-    display:inline;
-}
-.post-author{
-    font-style: italic;
-    font-size: 0.8rem;
-}
-.post-metadata{
-    display: block;
-    font-size: 0.7rem;
-}
-@media screen and (min-width:992px){
+@media screen and (min-width: 992px) {
     .posts-container {
         flex-direction: row;
         justify-content: flex-start;
-        align-items: flex-start;
-    }
-    .post{
-        flex-basis:360px;
     }
 }
