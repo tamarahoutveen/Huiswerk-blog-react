@@ -4,6 +4,7 @@
   --color-primary: #38E991;
   --color-secondary: #2C2F39;
   --color-tertiary: #50535C;
+  --color-grey: #E8E9ED;
   --color-white: #FFFFFF;
 }
 
@@ -22,6 +23,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+  color: var(--color-secondary);
+  background: var(--color-grey);
 }
 
 button, input, select, textarea {
@@ -29,7 +32,7 @@ button, input, select, textarea {
 }
 
 h1 {
-  font-size: 3.2em;
+  font-size: 2rem;
   line-height: 1.1;
   margin-block: 0.67em;
 }
@@ -54,4 +57,9 @@ h4 {
 
 p {
   margin-block: 0.5em;
+}
+
+a{
+  color: var(--color-primary);
+  text-decoration: none;
 }
