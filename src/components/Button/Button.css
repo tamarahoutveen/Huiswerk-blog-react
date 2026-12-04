@@ -1,0 +1,16 @@
+.primary-button {
+    outline: none;
+    border: none;
+    cursor: pointer;
+    padding: 20px 20px;
+    font-size: 1rem;
+    color: var(--color-secondary);
+    background: var(--color-primary);
+    transition: all 0.3s ease-in-out;
+    max-width: 800px;
+    border-radius: 4px;
+}
+.primary-button:hover {
+    background: var(--color-secondary);
+    color: var(--color-white);
+}

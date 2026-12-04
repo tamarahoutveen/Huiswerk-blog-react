@@ -2,6 +2,9 @@ import './NewPost.css'
 import {useForm} from 'react-hook-form';
 import InputField from "../../components/InputField/InputField.jsx";
 import TextField from "../../components/TextField/TextField.jsx";
+import Button from "../../components/Button/Button.jsx";
+import {calculateReadTime, countWords} from "../../helpers/calculateReadTime.js";
+import {useNavigate} from "react-router-dom";
 
 function NewPost() {
 
@@ -9,8 +12,23 @@ function NewPost() {
         mode: "onChange",
     });
 
+    const navigate = useNavigate();
+
     function handleFormSubmit(data) {
-        console.log(data);
+        const wordCount = countWords(data.content);
+        const readTime = calculateReadTime(wordCount);
+        const created = new Date().toISOString();
+
+        const blogPost = {
+            ...data,
+            readTime: readTime,
+            created: created,
+            comments: 0,
+            shares: 0,
+        }
+        console.log("de volledige entry is:", blogPost);
+        navigate("/blog");
+
     }
 
 
@@ -19,7 +37,7 @@ function NewPost() {
             <section className="main-content">
                 <div className="inner-container">
                     <h1>Post toevoegen</h1>
-                    <form onSubmit={handleSubmit(handleFormSubmit)} noValidate>
+                    <form onSubmit={handleSubmit(handleFormSubmit)} noValidate className="blog-form">
                         <InputField
                             inputLabel="Titel"
                             inputType="text"
@@ -65,9 +83,9 @@ function NewPost() {
                         <InputField
                             inputLabel="Naam en achternaam"
                             inputType="text"
-                            inputId="authorname"
+                            inputId="author"
                             placeholder="Naam en achternaam"
-                            inputName="authorname"
+                            inputName="author"
                             validationRules={{
                                 required: {
                                     value: true,
@@ -82,8 +100,8 @@ function NewPost() {
                             errors={errors}
                         />
                         <TextField
-                            fieldName="blogcontent"
-                            fieldId="blogcontent"
+                            fieldName="content"
+                            fieldId="content"
                             validationRules={{
                                 required: {
                                     value: true,
@@ -91,18 +109,22 @@ function NewPost() {
                                 },
                                 minLength: {
                                     value: 300,
-                                    message: "De titel moet minimaal 300 karakters lang zijn.",
+                                    message: "De blog moet minimaal 300 karakters lang zijn.",
                                 },
                                 maxLength: {
                                     value: 2000,
-                                    message: "De titel mag maximaal 2000 tekens lang zijn.",
+                                    message: "De blog mag maximaal 2000 tekens lang zijn.",
                                 },
                             }}
                             errors={errors}
                             register={register}
                             fieldLabel="Blogpost"
                         />
-                        <button type="submit">Toevoegen</button>
+                        <Button
+                            label="Toevoegen"
+                            type="submit"
+                            onClick={()=> {}}
+                            />
 
                     </form>
                 </div>

@@ -1,9 +1,9 @@
 import './ArticleBlock.css'
 import {Link} from "react-router-dom";
 
-function ArticleBlock({ link, key, author, comments, shares, title }) {
+function ArticleBlock({ link, author, comments, shares, title }) {
     return (
-        <article key={key} className="post">
+        <article className="post">
             <Link to={link}><h3>{title}</h3></Link>
             <span className="post-author">Geschreven door: {author}</span>
             <span
