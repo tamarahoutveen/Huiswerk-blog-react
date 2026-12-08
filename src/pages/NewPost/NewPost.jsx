@@ -4,7 +4,9 @@ import InputField from "../../components/InputField/InputField.jsx";
 import TextField from "../../components/TextField/TextField.jsx";
 import Button from "../../components/Button/Button.jsx";
 import {calculateReadTime, countWords} from "../../helpers/calculateReadTime.js";
-import {useNavigate} from "react-router-dom";
+import axios from "axios";
+import {useState} from "react";
+import {Link} from "react-router-dom";
 
 function NewPost() {
 
@@ -12,9 +14,14 @@ function NewPost() {
         mode: "onChange",
     });
 
-    const navigate = useNavigate();
+    const [submitState, setSubmitState] = useState({
+        error: false,
+        submitted: false,
+        postId: "",
+    });
 
-    function handleFormSubmit(data) {
+
+    async function handleFormSubmit(data) {
         const wordCount = countWords(data.content);
         const readTime = calculateReadTime(wordCount);
         const created = new Date().toISOString();
@@ -27,8 +34,35 @@ function NewPost() {
             shares: 0,
         }
         console.log("de volledige entry is:", blogPost);
-        navigate("/blog");
 
+        try{
+            const response = await axios.post("https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts",
+                blogPost,
+                {
+                    headers: {
+                        'novi-education-project-id' : 'ced971f7-8bda-44be-99d9-491f9ca561c3',
+                        'Content-Type' : 'application/json',
+                    },
+                });
+
+            console.log(response.data.id);
+            setSubmitState((prevState) => (
+                {
+                    ...prevState,
+                    postId: '/post/'+response.data.id,
+                    submitted: true,
+                    error: false
+                }
+            ));
+        }
+        catch(error){
+            console.log(error);
+            setSubmitState((prevState) => ({
+            ...prevState,
+                    error: true,
+                    submitted: false,
+            }));
+        }
     }
 
 
@@ -37,6 +71,10 @@ function NewPost() {
             <section className="main-content">
                 <div className="inner-container">
                     <h1>Post toevoegen</h1>
+
+                    {submitState.submitted ? (
+                        <p>De blogpost is succesvol toegevoegd. Je kunt deze <Link to={submitState.postId}>hier</Link> bekijken</p>
+                    ) : (
                     <form onSubmit={handleSubmit(handleFormSubmit)} noValidate className="blog-form">
                         <InputField
                             inputLabel="Titel"
@@ -127,6 +165,12 @@ function NewPost() {
                             />
 
                     </form>
+                    )}
+                    {submitState.error && (
+                        <p className="error-message">
+                            Er ging iets mis bij het plaatsen van je post. Probeer het opnieuw.
+                        </p>
+                    )}
                 </div>
             </section>
         </main>

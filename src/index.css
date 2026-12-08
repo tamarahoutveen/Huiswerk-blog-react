@@ -6,6 +6,7 @@
   --color-tertiary: #50535C;
   --color-grey: #E8E9ED;
   --color-white: #FFFFFF;
+  --color-error: #e16060;
 }
 
 * {

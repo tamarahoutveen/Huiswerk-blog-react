@@ -22,7 +22,7 @@
     min-height: 250px;
 }
 .error-message{
-    color: #e16060;
+    color: var(--color-error);
     font-size: 0.8rem;
     font-style: italic;
 }
